@@ -1,0 +1,234 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 Radosław Martyniszyn
+#
+# German translation of the nautilus_tools Nautilus extensions.
+# Compile: msgfmt po/de.po -o ~/.local/share/locale/de/LC_MESSAGES/nautilus_tools.mo
+# (install.sh does this).
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus_tools\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add password to PDF"
+msgstr "Passwort zum PDF hinzufügen"
+
+msgid "Add password to PDF files…"
+msgstr "Passwort zu PDF-Dateien hinzufügen…"
+
+msgid "Add password to PDF…"
+msgstr "Passwort zum PDF hinzufügen…"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Convert to JPG"
+msgstr "In JPG umwandeln"
+
+msgid "Encrypted copies:"
+msgstr "Verschlüsselte Kopien:"
+
+#, python-brace-format
+msgid "Encrypted copy: {name}"
+msgstr "Verschlüsselte Kopie: {name}"
+
+msgid "Encrypting…"
+msgstr "Wird verschlüsselt…"
+
+msgid "Enter a name for the output file."
+msgstr "Geben Sie einen Namen für die Zieldatei ein."
+
+#, python-brace-format
+msgid "Error: the file has a password: {name}"
+msgstr "Fehler: Die Datei ist passwortgeschützt: {name}"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Fehler: {error}"
+
+#, python-brace-format
+msgid "Error: {name}: {error}"
+msgstr "Fehler: {name}: {error}"
+
+#, python-brace-format
+msgid "File already exists: {name}"
+msgstr "Datei existiert bereits: {name}"
+
+#, python-brace-format
+msgid "File: {name}"
+msgstr "Datei: {name}"
+
+#, python-brace-format
+msgid "Files converted: {count}"
+msgstr "Umgewandelte Dateien: {count}"
+
+#, python-brace-format
+msgid "Files protected: {count}"
+msgstr "Geschützte Dateien: {count}"
+
+#, python-brace-format
+msgid "Files: {count}"
+msgstr "Anzahl der Dateien: {count}"
+
+#, python-brace-format
+msgid "Folder already exists: {name}"
+msgstr "Ordner existiert bereits: {name}"
+
+#, python-brace-format
+msgid "HEIC conversion failed: {error}"
+msgstr "HEIC-Umwandlung fehlgeschlagen: {error}"
+
+msgid "HEIC is not supported (install libheif-examples)"
+msgstr "HEIC wird nicht unterstützt (libheif-examples installieren)"
+
+msgid "Merge"
+msgstr "Zusammenfügen"
+
+msgid "Merge PDF files"
+msgstr "PDF-Dateien zusammenfügen"
+
+msgid "Merge PDF files…"
+msgstr "PDF-Dateien zusammenfügen…"
+
+msgid "Merge the selected PDF files into one file"
+msgstr "Die ausgewählten PDF-Dateien zu einer Datei zusammenfügen"
+
+msgid "Merging…"
+msgstr "Wird zusammengefügt…"
+
+msgid "Move down"
+msgstr "Nach unten verschieben"
+
+msgid "Move up"
+msgstr "Nach oben verschieben"
+
+msgid "Not all files were rotated"
+msgstr "Nicht alle Dateien wurden gedreht"
+
+msgid "Not all images were reduced"
+msgstr "Nicht alle Bilder wurden verkleinert"
+
+msgid "Nothing was converted."
+msgstr "Es wurde nichts umgewandelt."
+
+#, python-brace-format
+msgid "Order of files ({count}):"
+msgstr "Reihenfolge der Dateien ({count}):"
+
+#, python-brace-format
+msgid "Originals: {name}/"
+msgstr "Originale: {name}/"
+
+msgid "Output file:"
+msgstr "Zieldatei:"
+
+msgid "Password:"
+msgstr "Passwort:"
+
+msgid "Protect"
+msgstr "Schützen"
+
+msgid "Protect the selected PDF files with a password (AES-256)"
+msgstr "Die ausgewählten PDF-Dateien mit einem Passwort schützen (AES-256)"
+
+msgid "Reduce size"
+msgstr "Verkleinern"
+
+msgid "Reduce the selected images and move the originals to originals_resize_…"
+msgstr "Die ausgewählten Bilder verkleinern und die Originale nach originals_resize_… verschieben"
+
+msgid "Rotate"
+msgstr "Drehen"
+
+msgid "Rotate 180°"
+msgstr "Um 180° drehen"
+
+msgid "Rotate JPG"
+msgstr "JPG drehen"
+
+msgid "Rotate left"
+msgstr "Nach links drehen"
+
+msgid "Rotate right"
+msgstr "Nach rechts drehen"
+
+msgid "Rotate the selected JPG files and move the originals to originals_jpg_…"
+msgstr "Die ausgewählten JPG-Dateien drehen und die Originale nach originals_jpg_… verschieben"
+
+#, python-brace-format
+msgid "Same output name for {first} and {second}: {output}"
+msgstr "Gleicher Zielname für {first} und {second}: {output}"
+
+msgid "Save the selected images as JPG and move the originals to originals_jpg_…"
+msgstr "Die ausgewählten Bilder als JPG speichern und die Originale nach originals_jpg_… verschieben"
+
+#, python-brace-format
+msgid "Saved: {name}"
+msgstr "Gespeichert: {name}"
+
+#, python-brace-format
+msgid "Skipped (already has a password): {name}"
+msgstr "Übersprungen (bereits passwortgeschützt): {name}"
+
+msgid "The name cannot contain “/”."
+msgstr "Der Name darf kein „/“ enthalten."
+
+msgid "The original file is not changed."
+msgstr "Die Originaldatei bleibt unverändert."
+
+msgid "The original files are not changed."
+msgstr "Die Originaldateien bleiben unverändert."
+
+#, python-brace-format
+msgid "The password must be at least {n} characters long."
+msgstr "Das Passwort muss mindestens {n} Zeichen lang sein."
+
+#, python-brace-format
+msgid "Usage: {prog} file.pdf [...]"
+msgstr "Aufruf: {prog} datei.pdf [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} file1.pdf file2.pdf [...]"
+msgstr "Aufruf: {prog} datei1.pdf datei2.pdf [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} image [...]"
+msgstr "Aufruf: {prog} bild [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} left|right|180 file.jpg [...]"
+msgstr "Aufruf: {prog} left|right|180 datei.jpg [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} percent image [...]"
+msgstr "Aufruf: {prog} prozent bild [...]"
+
+#, python-brace-format
+msgid "the original was not moved: {error}"
+msgstr "das Original wurde nicht verschoben: {error}"
+
+#, python-brace-format
+msgid "{base} (merged {n}).pdf"
+msgstr "{base} (zusammengefügt {n}).pdf"
+
+#, python-brace-format
+msgid "{base} (merged).pdf"
+msgstr "{base} (zusammengefügt).pdf"
+
+#, python-brace-format
+msgid "{done} of {total}"
+msgstr "{done} von {total}"
+
+#, python-brace-format
+msgid "{percent}% of the original size"
+msgstr "{percent} % der Originalgröße"
+
+#, python-brace-format
+msgid "… and {count} more"
+msgstr "… und {count} weitere"

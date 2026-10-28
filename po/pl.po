@@ -1,0 +1,234 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 Radosław Martyniszyn
+#
+# Polish translation of the nautilus_tools Nautilus extensions.
+# Compile: msgfmt po/pl.po -o ~/.local/share/locale/pl/LC_MESSAGES/nautilus_tools.mo
+# (install.sh does this).
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus_tools\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Add password to PDF"
+msgstr "Dodaj hasło do PDF"
+
+msgid "Add password to PDF files…"
+msgstr "Dodaj hasło do plików PDF…"
+
+msgid "Add password to PDF…"
+msgstr "Dodaj hasło do PDF…"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "Convert to JPG"
+msgstr "Konwertuj na JPG"
+
+msgid "Encrypted copies:"
+msgstr "Zaszyfrowane kopie:"
+
+#, python-brace-format
+msgid "Encrypted copy: {name}"
+msgstr "Zaszyfrowana kopia: {name}"
+
+msgid "Encrypting…"
+msgstr "Szyfrowanie…"
+
+msgid "Enter a name for the output file."
+msgstr "Podaj nazwę pliku wynikowego."
+
+#, python-brace-format
+msgid "Error: the file has a password: {name}"
+msgstr "Błąd: plik ma hasło: {name}"
+
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Błąd: {error}"
+
+#, python-brace-format
+msgid "Error: {name}: {error}"
+msgstr "Błąd: {name}: {error}"
+
+#, python-brace-format
+msgid "File already exists: {name}"
+msgstr "Plik już istnieje: {name}"
+
+#, python-brace-format
+msgid "File: {name}"
+msgstr "Plik: {name}"
+
+#, python-brace-format
+msgid "Files converted: {count}"
+msgstr "Przekonwertowano plików: {count}"
+
+#, python-brace-format
+msgid "Files protected: {count}"
+msgstr "Zabezpieczono plików: {count}"
+
+#, python-brace-format
+msgid "Files: {count}"
+msgstr "Liczba plików: {count}"
+
+#, python-brace-format
+msgid "Folder already exists: {name}"
+msgstr "Folder już istnieje: {name}"
+
+#, python-brace-format
+msgid "HEIC conversion failed: {error}"
+msgstr "Konwersja HEIC nie powiodła się: {error}"
+
+msgid "HEIC is not supported (install libheif-examples)"
+msgstr "brak obsługi HEIC (zainstaluj libheif-examples)"
+
+msgid "Merge"
+msgstr "Połącz"
+
+msgid "Merge PDF files"
+msgstr "Połącz pliki PDF"
+
+msgid "Merge PDF files…"
+msgstr "Połącz pliki PDF…"
+
+msgid "Merge the selected PDF files into one file"
+msgstr "Połącz zaznaczone pliki PDF w jeden plik"
+
+msgid "Merging…"
+msgstr "Łączenie…"
+
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+msgid "Not all files were rotated"
+msgstr "Nie wszystkie pliki zostały obrócone"
+
+msgid "Not all images were reduced"
+msgstr "Nie wszystkie obrazy zostały zmniejszone"
+
+msgid "Nothing was converted."
+msgstr "Nic nie zostało przekonwertowane."
+
+#, python-brace-format
+msgid "Order of files ({count}):"
+msgstr "Kolejność plików ({count}):"
+
+#, python-brace-format
+msgid "Originals: {name}/"
+msgstr "Oryginały: {name}/"
+
+msgid "Output file:"
+msgstr "Plik wynikowy:"
+
+msgid "Password:"
+msgstr "Hasło:"
+
+msgid "Protect"
+msgstr "Zabezpiecz"
+
+msgid "Protect the selected PDF files with a password (AES-256)"
+msgstr "Zabezpiecz zaznaczone pliki PDF hasłem (AES-256)"
+
+msgid "Reduce size"
+msgstr "Zmniejsz"
+
+msgid "Reduce the selected images and move the originals to originals_resize_…"
+msgstr "Zmniejsz zaznaczone obrazy, oryginały przenieś do originals_resize_…"
+
+msgid "Rotate"
+msgstr "Obróć"
+
+msgid "Rotate 180°"
+msgstr "Obróć o 180°"
+
+msgid "Rotate JPG"
+msgstr "Obróć JPG"
+
+msgid "Rotate left"
+msgstr "Obróć w lewo"
+
+msgid "Rotate right"
+msgstr "Obróć w prawo"
+
+msgid "Rotate the selected JPG files and move the originals to originals_jpg_…"
+msgstr "Obróć zaznaczone pliki JPG, oryginały przenieś do originals_jpg_…"
+
+#, python-brace-format
+msgid "Same output name for {first} and {second}: {output}"
+msgstr "Ta sama nazwa wynikowa dla {first} i {second}: {output}"
+
+msgid "Save the selected images as JPG and move the originals to originals_jpg_…"
+msgstr "Zapisz zaznaczone obrazy jako JPG, oryginały przenieś do originals_jpg_…"
+
+#, python-brace-format
+msgid "Saved: {name}"
+msgstr "Zapisano: {name}"
+
+#, python-brace-format
+msgid "Skipped (already has a password): {name}"
+msgstr "Pominięto (już ma hasło): {name}"
+
+msgid "The name cannot contain “/”."
+msgstr "Nazwa nie może zawierać znaku „/”."
+
+msgid "The original file is not changed."
+msgstr "Oryginalny plik nie zostanie zmieniony."
+
+msgid "The original files are not changed."
+msgstr "Oryginalne pliki nie zostaną zmienione."
+
+#, python-brace-format
+msgid "The password must be at least {n} characters long."
+msgstr "Hasło musi mieć co najmniej {n} znaki."
+
+#, python-brace-format
+msgid "Usage: {prog} file.pdf [...]"
+msgstr "Użycie: {prog} plik.pdf [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} file1.pdf file2.pdf [...]"
+msgstr "Użycie: {prog} plik1.pdf plik2.pdf [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} image [...]"
+msgstr "Użycie: {prog} obraz [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} left|right|180 file.jpg [...]"
+msgstr "Użycie: {prog} left|right|180 plik.jpg [...]"
+
+#, python-brace-format
+msgid "Usage: {prog} percent image [...]"
+msgstr "Użycie: {prog} procent obraz [...]"
+
+#, python-brace-format
+msgid "the original was not moved: {error}"
+msgstr "nie przeniesiono oryginału: {error}"
+
+#, python-brace-format
+msgid "{base} (merged {n}).pdf"
+msgstr "{base} (połączone {n}).pdf"
+
+#, python-brace-format
+msgid "{base} (merged).pdf"
+msgstr "{base} (połączone).pdf"
+
+#, python-brace-format
+msgid "{done} of {total}"
+msgstr "{done} z {total}"
+
+#, python-brace-format
+msgid "{percent}% of the original size"
+msgstr "{percent}% oryginalnego rozmiaru"
+
+#, python-brace-format
+msgid "… and {count} more"
+msgstr "… i jeszcze {count}"
