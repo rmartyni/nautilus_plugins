@@ -64,6 +64,14 @@ msginit -i po/nautilus_tools.pot -l it -o po/it.po
 
 Then translate `po/it.po` and run `./install.sh` again.
 
+## Tests
+
+Unit tests are in `tests/`.
+Integration tests are in `tests_l2/';
+They run on GitHub on every push through
+`.github/workflows/L1-tests.yml' and 
+`.github/workflows/L2-tests.yml` worflows.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE) © 2026 Radosław Martyniszyn

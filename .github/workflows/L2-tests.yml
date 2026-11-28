@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026 Radosław Martyniszyn
+
+name: L2 tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  l2-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3 python3-pytest python3-pil python3-pikepdf python3-gi \
+            gir1.2-gtk-4.0 gir1.2-nautilus-4.0 libjpeg-turbo-progs gettext shellcheck
+
+      - name: Run tests
+        run: python3 -m pytest -v tests_l2
