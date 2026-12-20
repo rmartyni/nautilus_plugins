@@ -17,6 +17,8 @@ EXTENSIONS = [
     ("jpg_rotate", "image/jpeg", "image/png", 1),
     ("image_resize", "image/jpeg", "image/gif", 1),
 ]
+# Top-level menu entries; the others have one.
+MENU_ENTRIES = {"pdf_password": 2}
 
 
 def files(file_info, mime, count=2, **kwargs):
@@ -35,7 +37,8 @@ def leaf_items(items):
 @pytest.mark.parametrize("name, mime, _other, minimum", EXTENSIONS)
 def test_menu_for_accepted_files(extension, file_info, name, mime, _other, minimum):
     _module, provider = extension(name)
-    assert len(provider.get_file_items(files(file_info, mime, count=minimum))) == 1
+    items = provider.get_file_items(files(file_info, mime, count=minimum))
+    assert len(items) == MENU_ENTRIES.get(name, 1)
 
 
 @pytest.mark.parametrize("name, mime, other, minimum", EXTENSIONS)
@@ -81,8 +84,24 @@ def test_password_label_for_one_and_several_files(extension, file_info):
     _module, provider = extension("pdf_password")
     one = provider.get_file_items(files(file_info, "application/pdf", count=1))
     several = provider.get_file_items(files(file_info, "application/pdf", count=3))
-    assert one[0].label == "Add password to PDF…"
-    assert several[0].label == "Add password to PDF files…"
+    assert [item.label for item in one] == ["Add password to PDF…", "Remove password from PDF…"]
+    assert [item.label for item in several] == [
+        "Add password to PDF files…",
+        "Remove password from PDF files…",
+    ]
+
+
+def test_password_add_and_remove_start_helper(extension, file_info, started):
+    _module, provider = extension("pdf_password")
+    add, remove = provider.get_file_items(files(file_info, "application/pdf"))
+
+    add.activate()
+    remove.activate()
+
+    assert [command[2:] for command in started] == [
+        ["/home/u/f0", "/home/u/f1"],
+        ["--remove", "/home/u/f0", "/home/u/f1"],
+    ]
 
 
 @pytest.mark.parametrize("mime", ["image/png", "image/bmp", "image/gif", "image/tiff", "image/heic", "image/heif"])

@@ -6,6 +6,7 @@ files and photos. Right-click files in Files and pick an action.
 | Menu entry | Works on | What it does |
 |---|---|---|
 | **Add password to PDF…** | PDF files | Saves an AES-256 encrypted copy as `name_encr.pdf` |
+| **Remove password from PDF…** | PDF files | Asks for the password and saves a copy without it as `name_decr.pdf` |
 | **Merge PDF files…** | two or more PDFs | Joins them into one PDF, in an order you choose |
 | **Convert to JPG** | PNG, BMP, GIF, TIFF, HEIC | Saves the images as JPG |
 | **Rotate** → left / right / 180° | JPG | Rotates photos |

@@ -84,7 +84,7 @@ install -Dm755 "$SRC_DIR/nautilus_tools_image_resize.py" "$RESIZE_HELPER_DIR/nau
 
 nautilus -q 2>/dev/null || true
 echo "Installed. Open Files and right-click:"
-echo "  PDF → \"Add password to PDF…\""
+echo "  PDF → \"Add password to PDF…\" / \"Remove password from PDF…\""
 echo "  several selected PDF files → \"Merge PDF files…\""
 echo "  PNG, BMP, GIF, TIFF or HEIC images → \"Convert to JPG\""
 echo "  JPG files → \"Rotate\" → left / right / 180°"

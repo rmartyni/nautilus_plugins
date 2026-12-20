@@ -31,6 +31,13 @@ msgstr "Schließen"
 msgid "Convert to JPG"
 msgstr "In JPG umwandeln"
 
+msgid "Copies without password:"
+msgstr "Kopien ohne Passwort:"
+
+#, python-brace-format
+msgid "Copy without password: {name}"
+msgstr "Kopie ohne Passwort: {name}"
+
 msgid "Encrypted copies:"
 msgstr "Verschlüsselte Kopien:"
 
@@ -131,6 +138,10 @@ msgstr "Zieldatei:"
 msgid "Password:"
 msgstr "Passwort:"
 
+#, python-brace-format
+msgid "Passwords removed: {count}"
+msgstr "Passwort entfernt aus Dateien: {count}"
+
 msgid "Protect"
 msgstr "Schützen"
 
@@ -142,6 +153,21 @@ msgstr "Verkleinern"
 
 msgid "Reduce the selected images and move the originals to originals_resize_…"
 msgstr "Die ausgewählten Bilder verkleinern und die Originale nach originals_resize_… verschieben"
+
+msgid "Remove password"
+msgstr "Passwort entfernen"
+
+msgid "Remove password from PDF"
+msgstr "Passwort aus PDF entfernen"
+
+msgid "Remove password from PDF files…"
+msgstr "Passwort aus PDF-Dateien entfernen…"
+
+msgid "Remove password from PDF…"
+msgstr "Passwort aus PDF entfernen…"
+
+msgid "Removing password…"
+msgstr "Passwort wird entfernt…"
 
 msgid "Rotate"
 msgstr "Drehen"
@@ -165,6 +191,9 @@ msgstr "Die ausgewählten JPG-Dateien drehen und die Originale nach originals_jp
 msgid "Same output name for {first} and {second}: {output}"
 msgstr "Gleicher Zielname für {first} und {second}: {output}"
 
+msgid "Save copies of the selected PDF files without the password"
+msgstr "Kopien der ausgewählten PDF-Dateien ohne Passwort speichern"
+
 msgid "Save the selected images as JPG and move the originals to originals_jpg_…"
 msgstr "Die ausgewählten Bilder als JPG speichern und die Originale nach originals_jpg_… verschieben"
 
@@ -175,6 +204,10 @@ msgstr "Gespeichert: {name}"
 #, python-brace-format
 msgid "Skipped (already has a password): {name}"
 msgstr "Übersprungen (bereits passwortgeschützt): {name}"
+
+#, python-brace-format
+msgid "Skipped (has no password): {name}"
+msgstr "Übersprungen (nicht passwortgeschützt): {name}"
 
 msgid "The name cannot contain “/”."
 msgstr "Der Name darf kein „/“ enthalten."
@@ -190,8 +223,8 @@ msgid "The password must be at least {n} characters long."
 msgstr "Das Passwort muss mindestens {n} Zeichen lang sein."
 
 #, python-brace-format
-msgid "Usage: {prog} file.pdf [...]"
-msgstr "Aufruf: {prog} datei.pdf [...]"
+msgid "Usage: {prog} [--remove] file.pdf [...]"
+msgstr "Aufruf: {prog} [--remove] datei.pdf [...]"
 
 #, python-brace-format
 msgid "Usage: {prog} file1.pdf file2.pdf [...]"
@@ -208,6 +241,10 @@ msgstr "Aufruf: {prog} left|right|180 datei.jpg [...]"
 #, python-brace-format
 msgid "Usage: {prog} percent image [...]"
 msgstr "Aufruf: {prog} prozent bild [...]"
+
+#, python-brace-format
+msgid "Wrong password: {name}"
+msgstr "Falsches Passwort: {name}"
 
 #, python-brace-format
 msgid "the original was not moved: {error}"

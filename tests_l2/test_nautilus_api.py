@@ -78,9 +78,10 @@ def test_menu_items_are_real_nautilus_objects(extension, file_info, tmp_path, na
 
     items = provider.get_file_items(selection(file_info, tmp_path, name))
 
-    assert len(items) == 1
-    assert isinstance(items[0], Nautilus.MenuItem)
-    assert items[0].props.label
+    assert len(items) == (2 if name == "pdf_password" else 1)
+    for item in items:
+        assert isinstance(item, Nautilus.MenuItem)
+        assert item.props.label
 
 
 @pytest.mark.parametrize("name", NAMES)

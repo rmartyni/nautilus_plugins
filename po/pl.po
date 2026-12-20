@@ -31,6 +31,13 @@ msgstr "Zamknij"
 msgid "Convert to JPG"
 msgstr "Konwertuj na JPG"
 
+msgid "Copies without password:"
+msgstr "Kopie bez hasła:"
+
+#, python-brace-format
+msgid "Copy without password: {name}"
+msgstr "Kopia bez hasła: {name}"
+
 msgid "Encrypted copies:"
 msgstr "Zaszyfrowane kopie:"
 
@@ -131,6 +138,10 @@ msgstr "Plik wynikowy:"
 msgid "Password:"
 msgstr "Hasło:"
 
+#, python-brace-format
+msgid "Passwords removed: {count}"
+msgstr "Usunięto hasło z plików: {count}"
+
 msgid "Protect"
 msgstr "Zabezpiecz"
 
@@ -142,6 +153,21 @@ msgstr "Zmniejsz"
 
 msgid "Reduce the selected images and move the originals to originals_resize_…"
 msgstr "Zmniejsz zaznaczone obrazy, oryginały przenieś do originals_resize_…"
+
+msgid "Remove password"
+msgstr "Usuń hasło"
+
+msgid "Remove password from PDF"
+msgstr "Usuń hasło z PDF"
+
+msgid "Remove password from PDF files…"
+msgstr "Usuń hasło z plików PDF…"
+
+msgid "Remove password from PDF…"
+msgstr "Usuń hasło z PDF…"
+
+msgid "Removing password…"
+msgstr "Usuwanie hasła…"
 
 msgid "Rotate"
 msgstr "Obróć"
@@ -165,6 +191,9 @@ msgstr "Obróć zaznaczone pliki JPG, oryginały przenieś do originals_jpg_…"
 msgid "Same output name for {first} and {second}: {output}"
 msgstr "Ta sama nazwa wynikowa dla {first} i {second}: {output}"
 
+msgid "Save copies of the selected PDF files without the password"
+msgstr "Zapisz kopie zaznaczonych plików PDF bez hasła"
+
 msgid "Save the selected images as JPG and move the originals to originals_jpg_…"
 msgstr "Zapisz zaznaczone obrazy jako JPG, oryginały przenieś do originals_jpg_…"
 
@@ -175,6 +204,10 @@ msgstr "Zapisano: {name}"
 #, python-brace-format
 msgid "Skipped (already has a password): {name}"
 msgstr "Pominięto (już ma hasło): {name}"
+
+#, python-brace-format
+msgid "Skipped (has no password): {name}"
+msgstr "Pominięto (nie ma hasła): {name}"
 
 msgid "The name cannot contain “/”."
 msgstr "Nazwa nie może zawierać znaku „/”."
@@ -190,8 +223,8 @@ msgid "The password must be at least {n} characters long."
 msgstr "Hasło musi mieć co najmniej {n} znaki."
 
 #, python-brace-format
-msgid "Usage: {prog} file.pdf [...]"
-msgstr "Użycie: {prog} plik.pdf [...]"
+msgid "Usage: {prog} [--remove] file.pdf [...]"
+msgstr "Użycie: {prog} [--remove] plik.pdf [...]"
 
 #, python-brace-format
 msgid "Usage: {prog} file1.pdf file2.pdf [...]"
@@ -208,6 +241,10 @@ msgstr "Użycie: {prog} left|right|180 plik.jpg [...]"
 #, python-brace-format
 msgid "Usage: {prog} percent image [...]"
 msgstr "Użycie: {prog} procent obraz [...]"
+
+#, python-brace-format
+msgid "Wrong password: {name}"
+msgstr "Błędne hasło: {name}"
 
 #, python-brace-format
 msgid "the original was not moved: {error}"

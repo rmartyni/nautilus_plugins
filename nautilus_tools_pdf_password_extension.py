@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright 2026 Radosław Martyniszyn
 
-# Nautilus extension: "Add password to PDF…" in the context menu of PDF files.
+# Nautilus extension: "Add password to PDF…" and "Remove password from PDF…"
+# in the context menu of PDF files.
 
 import gettext
 import os
@@ -49,8 +50,19 @@ class PdfPasswordExtension(GObject.GObject, Nautilus.MenuProvider):
             label=label,
             tip=_("Protect the selected PDF files with a password (AES-256)"),
         )
-        item.connect("activate", self._on_activate, paths)
-        return [item]
+        item.connect("activate", self._on_activate, [], paths)
 
-    def _on_activate(self, _item, paths):
-        Gio.Subprocess.new(["python3", HELPER, *paths], Gio.SubprocessFlags.NONE)
+        if len(paths) == 1:
+            label = _("Remove password from PDF…")
+        else:
+            label = _("Remove password from PDF files…")
+        remove_item = Nautilus.MenuItem(
+            name="PdfPasswordExtension::RemovePassword",
+            label=label,
+            tip=_("Save copies of the selected PDF files without the password"),
+        )
+        remove_item.connect("activate", self._on_activate, ["--remove"], paths)
+        return [item, remove_item]
+
+    def _on_activate(self, _item, options, paths):
+        Gio.Subprocess.new(["python3", HELPER, *options, *paths], Gio.SubprocessFlags.NONE)

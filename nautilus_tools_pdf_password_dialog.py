@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright 2026 Radosław Martyniszyn
 
-# GTK4 window that sets a password on PDF files. Encryption: pikepdf, AES-256.
+# GTK4 window that sets a password on PDF files, or with --remove takes it
+# off. Encryption: pikepdf, AES-256.
 
 import gettext
 import os
@@ -17,27 +18,58 @@ _t = gettext.translation(
 _ = _t.gettext
 
 
+ENCRYPTED_SUFFIX = "_encr"
+DECRYPTED_SUFFIX = "_decr"
+
+
 class AlreadyEncryptedError(Exception):
     pass
 
 
-def output_paths_for(src):
-    """Names for the encrypted copy next to the original: 'report_encr.pdf',
+class NotEncryptedError(Exception):
+    pass
+
+
+class WrongPasswordError(Exception):
+    pass
+
+
+def output_paths_for(src, suffix=ENCRYPTED_SUFFIX):
+    """Names for the new copy next to the original: 'report_encr.pdf',
     then 'report_encr_2.pdf', 'report_encr_3.pdf', ..."""
     base, ext = os.path.splitext(src)
-    yield f"{base}_encr{ext}"
+    yield f"{base}{suffix}{ext}"
     n = 2
     while True:
-        yield f"{base}_encr_{n}{ext}"
+        yield f"{base}{suffix}_{n}{ext}"
         n += 1
 
 
-def planned_output_path(src):
-    """The name the encrypted copy will most likely get: the first one that
-    does not exist yet. Shown before encrypting; encrypt_pdf() checks again."""
-    for dst in output_paths_for(src):
+def planned_output_path(src, suffix=ENCRYPTED_SUFFIX):
+    """The name the new copy will most likely get: the first one that does
+    not exist yet. Shown before saving; save_new_copy() checks again."""
+    for dst in output_paths_for(src, suffix):
         if not os.path.exists(dst):
             return dst
+
+
+def save_new_copy(pdf, src, suffix, **save_options):
+    """Saves pdf next to src under the first free name and returns it.
+    Neither the original nor any existing file is ever overwritten."""
+    for dst in output_paths_for(src, suffix):
+        # "x" creates the file only if it does not exist yet, so a file
+        # appearing in the meantime is not overwritten either.
+        try:
+            out = open(dst, "xb")
+        except FileExistsError:
+            continue
+        try:
+            with out:
+                pdf.save(out, **save_options)
+        except BaseException:
+            os.unlink(dst)
+            raise
+        return dst
 
 
 def encrypt_pdf(src, password):
@@ -53,20 +85,22 @@ def encrypt_pdf(src, password):
             raise AlreadyEncryptedError(src)
 
         encryption = pikepdf.Encryption(owner=password, user=password, R=6)
-        for dst in output_paths_for(src):
-            # "x" creates the file only if it does not exist yet, so a file
-            # appearing in the meantime is not overwritten either.
-            try:
-                out = open(dst, "xb")
-            except FileExistsError:
-                continue
-            try:
-                with out:
-                    pdf.save(out, encryption=encryption)
-            except BaseException:
-                os.unlink(dst)
-                raise
-            return dst
+        return save_new_copy(pdf, src, ENCRYPTED_SUFFIX, encryption=encryption)
+
+
+def decrypt_pdf(src, password):
+    """Saves a copy of a password protected PDF without the password and
+    returns its path. Neither the original nor any existing file is ever
+    overwritten."""
+    try:
+        pdf = pikepdf.open(src, password=password)
+    except pikepdf.PasswordError as e:
+        raise WrongPasswordError(src) from e
+
+    with pdf:
+        if not pdf.is_encrypted:
+            raise NotEncryptedError(src)
+        return save_new_copy(pdf, src, DECRYPTED_SUFFIX, encryption=False)
 
 
 def main():
@@ -75,16 +109,22 @@ def main():
     gi.require_version("Gtk", "4.0")
     from gi.repository import Gio, GLib, Gtk
 
-    files = [os.path.abspath(p) for p in sys.argv[1:]]
+    args = sys.argv[1:]
+    remove = bool(args) and args[0] == "--remove"
+    if remove:
+        args = args[1:]
+    files = [os.path.abspath(p) for p in args]
     if not files:
-        print(_("Usage: {prog} file.pdf [...]").format(prog=os.path.basename(sys.argv[0])), file=sys.stderr)
+        print(_("Usage: {prog} [--remove] file.pdf [...]").format(prog=os.path.basename(sys.argv[0])), file=sys.stderr)
         return 2
+    suffix = DECRYPTED_SUFFIX if remove else ENCRYPTED_SUFFIX
 
     MIN_LEN = 4
 
     class Window(Gtk.ApplicationWindow):
         def __init__(self, app):
-            super().__init__(application=app, title=_("Add password to PDF"))
+            title = _("Remove password from PDF") if remove else _("Add password to PDF")
+            super().__init__(application=app, title=title)
             self.set_default_size(420, -1)
             self.set_resizable(False)
 
@@ -101,7 +141,7 @@ def main():
             title.add_css_class("heading")
             box.append(title)
 
-            # Where the encrypted copies go, so it is clear nothing is overwritten.
+            # Where the new copies go, so it is clear nothing is overwritten.
             box.append(Gtk.Label(label=self.output_info(), xalign=0, wrap=True))
 
             grid = Gtk.Grid(row_spacing=8, column_spacing=12)
@@ -118,7 +158,8 @@ def main():
 
             buttons = Gtk.Box(spacing=8, halign=Gtk.Align.END)
             self.cancel_btn = Gtk.Button(label=_("Cancel"))
-            self.ok_btn = Gtk.Button(label=_("Protect"), sensitive=False)
+            ok_label = _("Remove password") if remove else _("Protect")
+            self.ok_btn = Gtk.Button(label=ok_label, sensitive=False)
             self.ok_btn.add_css_class("suggested-action")
             buttons.append(self.cancel_btn)
             buttons.append(self.ok_btn)
@@ -135,14 +176,16 @@ def main():
             MAX_LISTED = 5
             name = os.path.basename
             if len(files) == 1:
-                lines = [
-                    _("Encrypted copy: {name}").format(name=name(planned_output_path(files[0]))),
-                    _("The original file is not changed."),
-                ]
+                planned = name(planned_output_path(files[0], suffix))
+                if remove:
+                    first = _("Copy without password: {name}").format(name=planned)
+                else:
+                    first = _("Encrypted copy: {name}").format(name=planned)
+                lines = [first, _("The original file is not changed.")]
             else:
-                lines = [_("Encrypted copies:")]
+                lines = [_("Copies without password:") if remove else _("Encrypted copies:")]
                 for src in files[:MAX_LISTED]:
-                    lines.append(f"{name(src)} → {name(planned_output_path(src))}")
+                    lines.append(f"{name(src)} → {name(planned_output_path(src, suffix))}")
                 if len(files) > MAX_LISTED:
                     lines.append(_("… and {count} more").format(count=len(files) - MAX_LISTED))
                 lines.append(_("The original files are not changed."))
@@ -152,6 +195,9 @@ def main():
             password = self.pw.get_text()
             if not password:
                 msg, ok = "", False
+            elif remove:
+                # Any password the file was protected with, however short.
+                msg, ok = "", True
             elif len(password) < MIN_LEN:
                 msg, ok = _("The password must be at least {n} characters long.").format(n=MIN_LEN), False
             else:
@@ -165,32 +211,45 @@ def main():
             password = self.pw.get_text()
             for w in (self.pw, self.ok_btn, self.cancel_btn):
                 w.set_sensitive(False)
-            self.status.set_text(_("Encrypting…"))
+            self.status.set_text(_("Removing password…") if remove else _("Encrypting…"))
             # Not a daemon thread: when the window is closed meanwhile, Python
             # waits for the current work to finish before exiting, so no
             # incomplete file is left behind.
             threading.Thread(target=self.worker, args=(password,)).start()
 
         def worker(self, password):
-            done, skipped, failed = [], [], []
+            done, skipped, wrong, failed = [], [], [], []
             for src in files:
                 try:
-                    done.append(encrypt_pdf(src, password))
-                except AlreadyEncryptedError:
+                    if remove:
+                        done.append(decrypt_pdf(src, password))
+                    else:
+                        done.append(encrypt_pdf(src, password))
+                except (AlreadyEncryptedError, NotEncryptedError):
                     skipped.append(src)
+                except WrongPasswordError:
+                    wrong.append(src)
                 except Exception as e:  # noqa: BLE001
                     failed.append((src, str(e)))
-            GLib.idle_add(self.finish, done, skipped, failed)
+            GLib.idle_add(self.finish, done, skipped, wrong, failed)
 
-        def finish(self, done, skipped, failed):
+        def finish(self, done, skipped, wrong, failed):
             lines = []
             if done:
                 if len(done) == 1:
                     lines.append(_("Saved: {name}").format(name=os.path.basename(done[0])))
+                elif remove:
+                    lines.append(_("Passwords removed: {count}").format(count=len(done)))
                 else:
                     lines.append(_("Files protected: {count}").format(count=len(done)))
             for s in skipped:
-                lines.append(_("Skipped (already has a password): {name}").format(name=os.path.basename(s)))
+                if remove:
+                    msg = _("Skipped (has no password): {name}")
+                else:
+                    msg = _("Skipped (already has a password): {name}")
+                lines.append(msg.format(name=os.path.basename(s)))
+            for s in wrong:
+                lines.append(_("Wrong password: {name}").format(name=os.path.basename(s)))
             for s, err in failed:
                 lines.append(_("Error: {name}: {error}").format(name=os.path.basename(s), error=err))
             self.status.set_text("\n".join(lines))

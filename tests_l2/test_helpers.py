@@ -50,6 +50,7 @@ def test_resize(tmp_path, run_helper, make_jpg):
         ("image_resize", ["100", "{jpg}"]),
         ("image_resize", ["half", "{jpg}"]),
         ("pdf_password", []),
+        ("pdf_password", ["--remove"]),
         ("pdf_merge", ["{pdf}"]),
         ("image_to_jpg", []),
     ],
